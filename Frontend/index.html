@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apexfolio | Secure Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="ui-wrap">
+    <div class="card">
+      <canvas id="glass"></canvas>
+      <div class="card-content">
+        <div class="card-top">
+          <div class="brand">
+            <div class="logo">A</div>
+            <div class="brand-text">
+              <div class="app-name">Apexfolio</div>
+              <div class="app-sub">Secure Dashboard</div>
+            </div>
+          </div>
+        </div>
+        <header class="hdr">
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to continue to your dashboard</p>
+        </header>
+        <form class="frm" onsubmit="return false;">
+          <div class="inp">
+            <i class="fas fa-envelope icon"></i>
+            <input id="emailField" type="email" name="email" required placeholder=" " autocomplete="email">
+            <label for="emailField" class="lbl">Email</label>
+          </div>
+          <div class="inp pw-wrap">
+            <i class="fas fa-lock icon"></i>
+            <input id="pwField" type="password" name="password" required placeholder=" " autocomplete="current-password">
+            <label for="pwField" class="lbl">Password</label>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
+              <i class="fas fa-eye" id="pwIcon"></i>
+            </button>
+          </div>
+          <div class="row-between">
+            <label class="remember"><input type="checkbox"> Remember me</label>
+            <a href="forgot-password.html" class="forgot">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn primary">Log In</button>
+        </form>
+        <div class="divr"><span>or continue with</span></div>
+        <div class="social">
+          <button class="btn social"><i class="fab fa-google"></i> Sign in with Google</button>
+          <button class="btn social"><i class="fab fa-apple"></i> Sign in with Apple</button>
+        </div>
+        <div class="signup">
+          Don’t have an account? <a href="register.html" class="signup-link">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

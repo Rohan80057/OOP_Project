@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apexfolio | Pro Dashboard</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- ================== IMPORTANT: CHARTING LIBRARY ================== -->
+  <!-- This script is required for the charts to work. Add it here. -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- =============================================================== -->
+
+</head>
+<body>
+  <div class="app-container">
+    <!-- ======================= SIDEBAR NAVIGATION ======================= -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="logo">A</div>
+                <span>Apexfolio</span>
+            </div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a></li>
+            <li><a href="#"><i class="fas fa-wallet"></i><span>Holdings</span></a></li>
+            <li><a href="#"><i class="fas fa-exchange-alt"></i><span>Transactions</span></a></li>
+            <li><a href="#"><i class="fas fa-bell"></i><span>Alerts</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-button"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+        </div>
+    </nav>
+
+    <!-- ======================= MAIN CONTENT ======================= -->
+    <div class="main-content">
+        <header class="main-header">
+            <div class="header-left">
+                <h1>Dashboard</h1>
+                <div class="market-status">
+                    <span class="status-dot"></span><span id="marketStatusText">Market Open</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="openTransactionModalBtn" class="btn primary"><i class="fas fa-plus"></i> New Transaction</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <!-- Main Portfolio Chart -->
+            <div class="chart-container card">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-label">Total Portfolio Value</p>
+                        <h2 class="chart-value" id="portfolio-chart-value">$0.00</h2>
+                    </div>
+                    <div class="chart-pnl" id="portfolio-chart-pnl">
+                        <i class="fas fa-caret-up"></i>
+                        <span>$0.00 (0.00%)</span>
+                    </div>
+                </div>
+                <div id="portfolioChart"></div>
+            </div>
+
+            <!-- Holdings Grid -->
+            <div class="holdings-header">
+                <h2>Your Holdings (<span id="holdingsCount">0</span>)</h2>
+            </div>
+            <div class="holdings-grid" id="holdingsGrid">
+                <!-- Stock cards will be dynamically inserted here -->
+            </div>
+            <div id="no-stocks-message" class="empty-state hidden">
+                <i class="fas fa-box-open"></i>
+                <p>Your portfolio is empty.</p>
+                <span>Add a transaction to get started.</span>
+            </div>
+        </main>
+    </div>
+  </div>
+
+  <!-- ======================= NEW TRANSACTION MODAL ======================= -->
+  <div id="transactionModal" class="modal-overlay hidden">
+    <div class="modal-content card">
+        <form id="transactionForm">
+            <div class="modal-header">
+                <h2>New Transaction</h2>
+                <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="Close modal"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Buy/Sell Toggle -->
+            <div class="toggle-switch">
+                <input type="radio" id="buy" name="transactionType" value="buy" checked>
+                <label for="buy">BUY</label>
+                <input type="radio" id="sell" name="transactionType" value="sell">
+                <label for="sell">SELL</label>
+            </div>
+
+            <div class="inp">
+                <input id="stockSymbol" type="text" required placeholder="Stock Symbol (e.g. AAPL)">
+            </div>
+            <div class="input-group">
+                <div class="inp">
+                    <input id="stockQuantity" type="number" required placeholder="Quantity" step="any">
+                </div>
+                <div class="inp">
+                    <input id="tradePrice" type="number" required placeholder="Price per Share" step="0.01">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn primary full-width">Confirm Transaction</button>
+        </form>
+    </div>
+  </div>
+
+  <script defer src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Apexfolio | Create Account</title>
+    <link rel="stylesheet" href="style.css"> <!-- Reusing the same beautiful styles -->
+</head>
+<body>
+    <div class="ui-wrap">
+        <div class="card">
+            <div class="card-content">
+                <header class="hdr">
+                    <h1>Create an Account</h1>
+                    <p class="subtitle">Join Apexfolio to track your investments.</p>
+                </header>
+
+                <form class="frm" id="registerForm">
+                    <div class="inp">
+                        <input id="emailField" type="email" required placeholder=" ">
+                        <label for="emailField" class="lbl">Email</label>
+                    </div>
+                    <div class="inp">
+                        <input id="pwField" type="password" required placeholder=" ">
+                        <label for="pwField" class="lbl">Password</label>
+                    </div>
+                    <div class="inp">
+                        <input id="confirmPwField" type="password" required placeholder=" ">
+                        <label for="confirmPwField" class="lbl">Confirm Password</label>
+                    </div>
+                    <button type="submit" class="btn primary">Create Account</button>
+                </form>
+
+                <div class="signup">
+                    Already have an account? <a href="index.html" class="signup-link">Log In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="register.js"></script>
+</body>
+</html>
